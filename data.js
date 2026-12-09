@@ -85,7 +85,7 @@
       { nazev: 'Developeři a investoři', text: 'Přehled o postupu výstavby bez nutnosti jezdit na stavbu.',
         vice: [['Reporting bez dohadů', 'Časové snímky a srovnání etap pro kontrolní dny, jednání s dodavateli i prezentaci investorům.'],
                ['Kontrola materiálu', 'Přesný přehled o množství a stavu zásob na staveništi ke konkrétnímu datu.'],
-               ['Měření od stolu', 'Kontrolní měření vzdáleností a výměr s centimetrovou přesností přímo v 3D modelu a ortofotomapě.']] },
+               ['Měření od stolu', 'Kontrolní měření vzdáleností a výměr s vysokou přesností přímo v 3D modelu a ortofotomapě.']] },
       { nazev: 'Stavbyvedoucí a technický dozor', text: 'Aktuální ortofotomapa a výškový model staveniště vždy po ruce.',
         vice: [['Rychlé kubatury', 'Okamžité měření vzdáleností, ploch a objemů výkopů, násypů či skládek materiálu.'],
                ['Průkazný stav stavby', 'Přesný záznam k datu zaměření, ke kterému se kdykoli vrátíte a porovnáte ho s dalším postupem.'],
