@@ -78,7 +78,7 @@
   .media video, .media .seq img { width:100%; height:100%; object-fit:cover; display:block; }
   .feat:hover .media video { transform:scale(1.03); }
   .media video { transition:transform .6s; }
-  .seq img { position:absolute; inset:0; opacity:0; transition:opacity .45s ease; }
+  .seq img { position:absolute; inset:0; opacity:0; transition:opacity .95s ease; }
   .seq img.on { opacity:1; }
   .seq-badge { position:absolute; left:14px; bottom:14px; right:14px; display:flex; align-items:center; gap:12px; pointer-events:none; }
   .seq-badge b { font:600 13px 'Space Grotesk',sans-serif; color:#fff; background:rgba(17,25,36,.72); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,.14); padding:5px 11px; border-radius:20px; min-width:98px; text-align:center; }
@@ -233,7 +233,7 @@
   const SEQ = {
     'stavba-klecany': ['2025-04-20', '2025-05-04', '2025-05-31', '2025-06-07', '2025-06-14', '2025-07-05', '2025-08-10', '2026-08-29', '2026-10-17'],
   };
-  const VIDEO = { 'domy-vltava': 'img/domy-vltava.mp4', 'stozar-zlatniky': 'img/stozar-zlatniky.mp4' };
+  const VIDEO = new Set(['domy-vltava', 'suchdol', 'stozar-zlatniky', 'kostel-levy-hradec', 'garaz', 'liblice']);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const media = p => {
     if (!calm && SEQ[p.slug]) {
@@ -241,8 +241,8 @@
       return `<div class="seq" data-seq style="position:absolute;inset:0">${d.map((x, i) => `<img src="img/klecany/klecany-${x}.jpg" alt="${p.nazev} – zaměření ${fmt(x)}" data-d="${fmt(x)}" ${i ? 'loading="lazy"' : ''}>`).join('')}</div>
         <div class="seq-badge"><b></b><div class="seq-bar">${d.map(() => '<i></i>').join('')}</div></div>`;
     }
-    if (!calm && VIDEO[p.slug])
-      return `<video src="${VIDEO[p.slug]}" poster="img/${p.img}-poster.jpg" muted loop playsinline preload="none" data-vid aria-label="${p.nazev}"></video>`;
+    if (!calm && VIDEO.has(p.slug))
+      return `<video src="img/${p.img}.mp4" poster="img/${p.img}-poster.jpg" muted loop playsinline preload="none" data-vid aria-label="${p.nazev}"></video>`;
     return `<img src="img/${p.img}.jpg" alt="${p.nazev}" loading="lazy">`;
   };
   document.getElementById('featured').innerHTML = ['stavba-klecany', 'domy-vltava', 'suchdol', 'stozar-zlatniky', 'kostel-levy-hradec', 'garaz', 'liblice'].map(s => P.find(p => p.slug === s)).map((p, i) => `
@@ -262,11 +262,11 @@
     const im = [...box.children], badge = box.parentElement.querySelector('.seq-badge b'), ticks = [...box.parentElement.querySelectorAll('.seq-bar i')];
     let i = 0, timer = null;
     const show = k => { im[i].classList.remove('on'); ticks[i].classList.remove('on'); i = k; im[i].classList.add('on'); ticks[i].classList.add('on'); badge.textContent = im[i].dataset.d; };
-    const tick = () => { show((i + 1) % im.length); timer = setTimeout(tick, i === im.length - 1 ? 1600 : 650); };
+    const tick = () => { show((i + 1) % im.length); timer = setTimeout(tick, i === im.length - 1 ? 2800 : 1050); };
     show(0);
     new IntersectionObserver(([e]) => {
       clearTimeout(timer);
-      if (e.isIntersecting) timer = setTimeout(tick, 650);
+      if (e.isIntersecting) timer = setTimeout(tick, 1050);
     }, { threshold: .25 }).observe(box);
   });
   const vio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .25 });
