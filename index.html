@@ -75,6 +75,16 @@
   .media { position:relative; border-radius:16px; overflow:hidden; aspect-ratio:16/10; background:var(--card); }
   .media img { width:100%; height:100%; object-fit:cover; transition:transform .6s; }
   .feat:hover .media img { transform:scale(1.03); }
+  .media video, .media .seq img { width:100%; height:100%; object-fit:cover; display:block; }
+  .feat:hover .media video { transform:scale(1.03); }
+  .media video { transition:transform .6s; }
+  .seq img { position:absolute; inset:0; opacity:0; transition:opacity .45s ease; }
+  .seq img.on { opacity:1; }
+  .seq-badge { position:absolute; left:14px; bottom:14px; right:14px; display:flex; align-items:center; gap:12px; pointer-events:none; }
+  .seq-badge b { font:600 13px 'Space Grotesk',sans-serif; color:#fff; background:rgba(17,25,36,.72); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,.14); padding:5px 11px; border-radius:20px; min-width:98px; text-align:center; }
+  .seq-bar { flex:1; display:flex; gap:4px; }
+  .seq-bar i { flex:1; height:3px; border-radius:2px; background:rgba(255,255,255,.28); transition:background .25s; }
+  .seq-bar i.on { background:var(--accent); }
   .feat .num { font-family:'Space Grotesk'; color:var(--accent); font-size:14px; }
   .feat h3 { font-size:clamp(26px, 2.6vw, 36px); margin:8px 0 4px; }
   .feat .sub { color:var(--muted); margin-bottom:14px; }
@@ -219,9 +229,25 @@
     const bm = cls => p.mapa ? `<a class="btn ${cls}" href="${p.mapa}">Otevřít ortofotomapu${p.snimky ? ` · ${p.snimky} zaměření` : ''}</a>` : '';
     return p.mapFirst ? bm('primary') + b3('alt') : b3('primary') + bm('alt');
   };
-  document.getElementById('featured').innerHTML = ['stavba-klecany', 'domy-vltava', 'suchdol', 'kostel-levy-hradec', 'garaz', 'liblice'].map(s => P.find(p => p.slug === s)).map((p, i) => `
+  // Animované náhledy ve Vybraných realizacích: časová řada (prolínání) a krátká smyčka (video)
+  const SEQ = {
+    'stavba-klecany': ['2025-04-20', '2025-05-04', '2025-05-31', '2025-06-07', '2025-06-14', '2025-07-05', '2025-08-10', '2026-08-29', '2026-10-17'],
+  };
+  const VIDEO = { 'domy-vltava': 'img/domy-vltava.mp4', 'stozar-zlatniky': 'img/stozar-zlatniky.mp4' };
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const media = p => {
+    if (!calm && SEQ[p.slug]) {
+      const d = SEQ[p.slug];
+      return `<div class="seq" data-seq style="position:absolute;inset:0">${d.map((x, i) => `<img src="img/klecany/klecany-${x}.jpg" alt="${p.nazev} – zaměření ${fmt(x)}" data-d="${fmt(x)}" ${i ? 'loading="lazy"' : ''}>`).join('')}</div>
+        <div class="seq-badge"><b></b><div class="seq-bar">${d.map(() => '<i></i>').join('')}</div></div>`;
+    }
+    if (!calm && VIDEO[p.slug])
+      return `<video src="${VIDEO[p.slug]}" poster="img/${p.img}-poster.jpg" muted loop playsinline preload="none" data-vid aria-label="${p.nazev}"></video>`;
+    return `<img src="img/${p.img}.jpg" alt="${p.nazev}" loading="lazy">`;
+  };
+  document.getElementById('featured').innerHTML = ['stavba-klecany', 'domy-vltava', 'suchdol', 'stozar-zlatniky', 'kostel-levy-hradec', 'garaz', 'liblice'].map(s => P.find(p => p.slug === s)).map((p, i) => `
     <article class="feat">
-      <a class="media" href="${p.model}"><img src="img/${p.img}.jpg" alt="${p.nazev}" loading="lazy"></a>
+      <a class="media" href="${p.model}">${media(p)}</a>
       <div>
         <div class="num">0${i + 1} · ${K[p.kat]}</div>
         <h3>${p.nazev}</h3><div class="sub">${p.podtitul}</div>
@@ -231,6 +257,20 @@
         <div class="meta"><span>Zaměřeno <b>${fmt(p.datum)}</b></span></div>
       </div>
     </article>`).join('');
+  // spuštění animací jen když jsou vidět
+  document.querySelectorAll('[data-seq]').forEach(box => {
+    const im = [...box.children], badge = box.parentElement.querySelector('.seq-badge b'), ticks = [...box.parentElement.querySelectorAll('.seq-bar i')];
+    let i = 0, timer = null;
+    const show = k => { im[i].classList.remove('on'); ticks[i].classList.remove('on'); i = k; im[i].classList.add('on'); ticks[i].classList.add('on'); badge.textContent = im[i].dataset.d; };
+    const tick = () => { show((i + 1) % im.length); timer = setTimeout(tick, i === im.length - 1 ? 1600 : 650); };
+    show(0);
+    new IntersectionObserver(([e]) => {
+      clearTimeout(timer);
+      if (e.isIntersecting) timer = setTimeout(tick, 650);
+    }, { threshold: .25 }).observe(box);
+  });
+  const vio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .25 });
+  document.querySelectorAll('[data-vid]').forEach(v => vio.observe(v));
   const cats = ['vse', ...new Set(P.map(p => p.kat))];
   const fl = document.getElementById('filters');
   fl.innerHTML = cats.map(c => `<button data-c="${c}" class="${c === 'vse' ? 'on' : ''}">${c === 'vse' ? 'Vše' : K[c]}</button>`).join('');
