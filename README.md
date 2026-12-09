@@ -1,4 +1,4 @@
-# Intervideopro – portfolio
+# InterVideoPro – portfolio
 
 Statická stránka (index.html + data.js + img/), publikovaná přes GitHub Pages: https://jongold83.github.io/portfolio/
 
