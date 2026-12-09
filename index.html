@@ -115,6 +115,19 @@
   .svc svg { width:34px; height:34px; color:var(--accent); margin-bottom:16px; }
   .svc h3 { font-size:20px; margin-bottom:8px; }
   .svc p { color:var(--muted); font-size:15px; }
+  /* cilove skupiny: mensi dlazdice, po kliknuti na Vice se rozbali cely text */
+  #audience { grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:14px; align-items:start; }
+  .aud { padding:0; }
+  .aud summary { list-style:none; cursor:pointer; padding:18px 20px; display:block; }
+  .aud summary::-webkit-details-marker { display:none; }
+  .aud h3 { font-size:17px; margin-bottom:6px; }
+  .aud p { font-size:14px; }
+  .aud .more { display:inline-flex; align-items:center; gap:6px; margin-top:10px; font-size:13px; font-weight:600; color:var(--accent); }
+  .aud .more::after { content:''; width:7px; height:7px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg) translateY(-2px); transition:transform .2s; }
+  .aud[open] .more::after { transform:rotate(-135deg) translateY(-2px); }
+  .aud[open] { border-color:rgba(255,175,80,.45); }
+  .aud ul { margin:0; padding:0 20px 18px 38px; color:var(--muted); font-size:14px; display:grid; gap:8px; }
+  .aud li::marker { color:var(--accent); }
   /* postup */
   .steps { display:grid; grid-template-columns:repeat(4, 1fr); gap:0; counter-reset:s; }
   .step { padding:24px 22px; border-left:1px solid var(--line); }
@@ -285,7 +298,8 @@
     timeline: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 12h18"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 7v-2M12 7V4M18 7v-2"/></svg>',
     walk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.5" r="1.8"/><path d="m9 21 2.5-6 2.5 2.5V21M8 11l3-3.5 3 1.5 2.5 3M11 7.5 9.5 14"/></svg>',
   };
-  document.getElementById('audience').innerHTML = PF.zakaznici.map(z => `<div class="svc"><h3>${z.nazev}</h3><p>${z.text}</p></div>`).join('');
+  document.getElementById('audience').innerHTML = PF.zakaznici.map(z => `<details class="svc aud"><summary><h3>${z.nazev}</h3><p>${z.text}</p><span class="more" data-open="Méně">Více</span></summary><ul>${z.vice.map(v => `<li>${v}</li>`).join('')}</ul></details>`).join('');
+  document.querySelectorAll('.aud').forEach(d => d.addEventListener('toggle', () => d.querySelector('.more').firstChild.textContent = d.open ? 'Méně' : 'Více'));
   document.getElementById('services').innerHTML = PF.sluzby.map(s => `<div class="svc">${ICON[s.ikona]}<h3>${s.nazev}</h3><p>${s.text}</p></div>`).join('');
   document.getElementById('stack').innerHTML = PF.technologie.map(t => `<span>${t}</span>`).join('');
   document.getElementById('mapsBtn').href = P.find(p => p.slug === 'stavba-klecany').mapa;
