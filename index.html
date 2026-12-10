@@ -35,6 +35,8 @@
   nav { margin-left:auto; display:flex; gap:22px; font-size:14px; color:var(--muted); }
   nav a:hover { color:var(--text); }
   .lang { font-size:12px; border:1px solid var(--line); border-radius:6px; padding:3px 8px; color:var(--muted); }
+  .lang a:hover { color:var(--text); }
+  .lang a.on { color:var(--accent); font-weight:700; }
   @media (max-width:760px) { nav { display:none; } }
   /* hero */
   .hero { position:relative; min-height:86vh; display:flex; align-items:flex-end; overflow:hidden; }
@@ -149,78 +151,119 @@
 <body>
 <header><div class="wrap">
   <a class="logo" href="#"><img src="favicon.svg" alt="">InterVideoPro</a>
-  <nav><a href="#reseni">Řešení</a><a href="#projekty">Reference</a><a href="#sluzby">Služby</a><a href="#postup">Postup</a><a href="#kontakt">Kontakt</a></nav>
-  <span class="lang">CZ / EN</span>
+  <nav><a href="#reseni" data-t="n1">Řešení</a><a href="#projekty" data-t="n2">Reference</a><a href="#sluzby" data-t="n3">Služby</a><a href="#postup" data-t="n4">Postup</a><a href="#kontakt" data-t="n5">Kontakt</a></nav>
+  <span class="lang" id="langSw"><a data-l="cs" href="?lang=cs">CZ</a> / <a data-l="en" href="?lang=en">EN</a></span>
 </div></header>
 
 <div class="hero">
   <div class="hero-media fade" id="heroMedia"></div>
   <div class="wrap">
-    <div class="eyebrow">Letecká fotogrammetrie a měření</div>
-    <h1><span>3D modely a ortofotomapy</span> pro stavebnictví a správu objektů</h1>
-    <p class="lead">Letecké snímkování s RTK přesností pro průmysl, development, stavby i správu památek.</p>
-    <div class="cta"><a class="btn primary" href="#projekty">Reference →</a><a class="btn" href="#mapy-anchor" id="mapsBtn">Ukázka časové řady</a></div>
+    <div class="eyebrow" data-t="h_eyebrow">Letecká fotogrammetrie a měření</div>
+    <h1 data-t="h_h1"><span>3D modely a ortofotomapy</span> pro stavebnictví a správu objektů</h1>
+    <p class="lead" data-t="h_lead">Letecké snímkování s RTK přesností pro průmysl, development, stavby i správu památek.</p>
+    <div class="cta"><a class="btn primary" href="#projekty" data-t="h_b1">Reference →</a><a class="btn" href="#mapy-anchor" id="mapsBtn" data-t="h_b2">Ukázka časové řady</a></div>
     <div class="stats" id="stats"></div>
   </div>
 </div>
 
 <section id="reseni" style="padding-bottom:24px"><div class="wrap">
-  <div class="sec-head"><div><div class="eyebrow">Pro koho</div><h2>Řešení pro obory</h2></div>
-    <p>Stejná technologie, různé využití: od kontroly postupu výstavby po dokumentaci památek.</p></div>
+  <div class="sec-head"><div><div class="eyebrow" data-t="s1e">Pro koho</div><h2 data-t="s1h">Řešení pro obory</h2></div>
+    <p data-t="s1p">Stejná technologie, různé využití: od kontroly postupu výstavby po dokumentaci památek.</p></div>
   <div class="services" id="audience"></div>
 </div></section>
 
 <section id="projekty"><div class="wrap">
-  <div class="sec-head"><div><div class="eyebrow">Reference</div><h2>Vybrané realizace</h2></div>
-    <p>Každý výstup je dostupný jako interaktivní 3D model nebo mapa, na počítači i mobilu.</p></div>
+  <div class="sec-head"><div><div class="eyebrow" data-t="s2e">Reference</div><h2 data-t="s2h">Vybrané realizace</h2></div>
+    <p data-t="s2p">Každý výstup je dostupný jako interaktivní 3D model nebo mapa, na počítači i mobilu.</p></div>
   <div id="featured"></div>
 </div></section>
 
 <section style="padding-top:20px"><div class="wrap">
-  <div class="sec-head"><div><div class="eyebrow">Všechny realizace</div><h2>Přehled projektů</h2></div></div>
+  <div class="sec-head"><div><div class="eyebrow" data-t="s3e">Všechny realizace</div><h2 data-t="s3h">Přehled projektů</h2></div></div>
   <div class="filters" id="filters"></div>
   <div class="grid" id="grid"></div>
 </div></section>
 
 <section id="sluzby" style="background:rgba(22,32,44,.72)"><div class="wrap">
-  <div class="sec-head"><div><div class="eyebrow">Služby</div><h2>Nabídka služeb</h2></div></div>
+  <div class="sec-head"><div><div class="eyebrow" data-t="s4e">Služby</div><h2 data-t="s4h">Nabídka služeb</h2></div></div>
   <div class="services" id="services"></div>
 </div></section>
 
 <section id="postup"><div class="wrap">
-  <div class="sec-head"><div><div class="eyebrow">Postup</div><h2>Od zaměření po předání</h2></div>
-    <p>Celý proces od plánování letu po publikaci probíhá u jednoho dodavatele. Výstupem je odkaz, který lze předat investorovi, projektantovi nebo úřadu.</p></div>
+  <div class="sec-head"><div><div class="eyebrow" data-t="s5e">Postup</div><h2 data-t="s5h">Od zaměření po předání</h2></div>
+    <p data-t="s5p">Celý proces od plánování letu po publikaci probíhá u jednoho dodavatele. Výstupem je odkaz, který lze předat investorovi, projektantovi nebo úřadu.</p></div>
   <div class="steps">
-    <div class="step"><h3>Zaměření</h3><p>Nadirové i šikmé snímky z dronu, RTK pro georeferencování, 360° kamera v interiérech.</p></div>
-    <div class="step"><h3>Zpracování</h3><p>Fotogrammetrické zarovnání snímků a kontrola výsledků na kontrolních bodech.</p></div>
-    <div class="step"><h3>Modelování</h3><p>3D modely, ortofotomapy, modely povrchu a terénu.</p></div>
-    <div class="step"><h3>Předání</h3><p>Webový prohlížeč 3D modelu a mapy s měřením, časovou osou a porovnáním před/po.</p></div>
+    <div class="step"><h3 data-t="st1h">Zaměření</h3><p data-t="st1p">Nadirové i šikmé snímky z dronu, RTK pro georeferencování, 360° kamera v interiérech.</p></div>
+    <div class="step"><h3 data-t="st2h">Zpracování</h3><p data-t="st2p">Fotogrammetrické zarovnání snímků a kontrola výsledků na kontrolních bodech.</p></div>
+    <div class="step"><h3 data-t="st3h">Modelování</h3><p data-t="st3p">3D modely, ortofotomapy, modely povrchu a terénu.</p></div>
+    <div class="step"><h3 data-t="st4h">Předání</h3><p data-t="st4p">Webový prohlížeč 3D modelu a mapy s měřením, časovou osou a porovnáním před/po.</p></div>
   </div>
   <div class="stack" id="stack"></div>
 </div></section>
 
 <section id="kontakt" style="padding-top:20px"><div class="wrap">
   <div class="contact">
-    <div><h2>Plánujete dokumentaci stavby nebo objektu?</h2>
-    <p style="color:var(--muted);margin-top:14px">Napište na <a href="mailto:jonas.goldamer@gmail.com" style="color:var(--accent2);border-bottom:1px solid rgba(255,175,80,.4)">jonas.goldamer@gmail.com</a> a ozveme se s nabídkou.</p></div>
-    <a class="btn primary" href="mailto:jonas.goldamer@gmail.com?subject=Popt%C3%A1vka%20zam%C4%9B%C5%99en%C3%AD">Poptat zaměření →</a>
+    <div><h2 data-t="c_h">Plánujete dokumentaci stavby nebo objektu?</h2>
+    <p style="color:var(--muted);margin-top:14px" data-t="c_p">Napište na <a href="mailto:jonas.goldamer@gmail.com" style="color:var(--accent2);border-bottom:1px solid rgba(255,175,80,.4)">jonas.goldamer@gmail.com</a> a ozveme se s nabídkou.</p></div>
+    <a class="btn primary" id="mailBtn" href="mailto:jonas.goldamer@gmail.com?subject=Popt%C3%A1vka%20zam%C4%9B%C5%99en%C3%AD" data-t="c_b">Poptat zaměření →</a>
   </div>
 </div></section>
 
-<footer><div class="wrap"><span>© InterVideoPro · Letecká 3D dokumentace</span><span>3D: SuperSplat · trénování: LichtFeld Studio, Spirula Studio · mapy: Leaflet, WebODM</span></div></footer>
+<footer><div class="wrap"><span data-t="f1">© InterVideoPro · Letecká 3D dokumentace</span><span data-t="f2">3D: SuperSplat · trénování: LichtFeld Studio, Spirula Studio · mapy: Leaflet, WebODM</span></div></footer>
 
 <script src="data.js"></script>
+<script>
+// Anglická verze: texty s data-t se nahradí; česká verze je výchozí HTML. Jazyk určuje data.js (window.LANG).
+const EN = {
+  n1: 'Solutions', n2: 'Projects', n3: 'Services', n4: 'Process', n5: 'Contact',
+  h_eyebrow: 'Aerial photogrammetry and surveying',
+  h_h1: '<span>3D models and orthophoto maps</span> for construction and asset management',
+  h_lead: 'Aerial imaging with RTK accuracy for industry, development, construction and heritage management.',
+  h_b1: 'Projects →', h_b2: 'Time-series demo',
+  s1e: 'Who it is for', s1h: 'Solutions by industry', s1p: 'The same technology, different uses: from monitoring construction progress to documenting heritage buildings.',
+  s2e: 'Projects', s2h: 'Selected projects', s2p: 'Every deliverable is available as an interactive 3D model or map, on desktop and mobile.',
+  s3e: 'All projects', s3h: 'Project overview',
+  s4e: 'Services', s4h: 'Services offered',
+  s5e: 'Process', s5h: 'From survey to handover', s5p: 'The whole process, from flight planning to publication, is handled by a single supplier. The result is a link that can be passed to an investor, designer or authority.',
+  st1h: 'Survey', st1p: 'Nadir and oblique drone imagery, RTK for georeferencing, 360° camera for interiors.',
+  st2h: 'Processing', st2p: 'Photogrammetric image alignment and verification of results against control points.',
+  st3h: 'Modelling', st3p: '3D models, orthophoto maps, surface and terrain models.',
+  st4h: 'Handover', st4p: 'Web viewer for the 3D model and map with measuring, a timeline and before/after comparison.',
+  c_h: 'Planning to document a construction site or building?',
+  c_p: 'Write to <a href="mailto:jonas.goldamer@gmail.com" style="color:var(--accent2);border-bottom:1px solid rgba(255,175,80,.4)">jonas.goldamer@gmail.com</a> and we will get back to you with an offer.',
+  c_b: 'Request a survey →',
+  f1: '© InterVideoPro · Aerial 3D documentation', f2: '3D: SuperSplat · training: LichtFeld Studio, Spirula Studio · maps: Leaflet, WebODM',
+};
+const EN_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+if (LANG === 'en') {
+  document.documentElement.lang = 'en';
+  document.title = 'InterVideoPro – aerial 3D documentation and photogrammetry';
+  document.querySelector('meta[name=description]').content = 'InterVideoPro – 3D models and orthophoto maps for construction and asset management. Aerial photogrammetry and surveying with RTK accuracy.';
+  document.querySelectorAll('[data-t]').forEach(el => { if (EN[el.dataset.t] != null) el.innerHTML = EN[el.dataset.t]; });
+  document.getElementById('mailBtn').href = 'mailto:jonas.goldamer@gmail.com?subject=Survey%20enquiry';
+}
+// přepínač jazyka: uloží volbu (společný klíč 'lang' s viewerem a mapami) a znovu načte stránku
+document.querySelectorAll('#langSw a').forEach(a => {
+  a.classList.toggle('on', a.dataset.l === LANG);
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    try { localStorage.setItem('lang', a.dataset.l); } catch (x) {}
+    if (window.umami) umami.track('jazyk-portfolio', { lang: a.dataset.l });
+    location.href = location.pathname + '?lang=' + a.dataset.l + location.hash;
+  });
+});
+</script>
 <script>
 // Titulní fotky: pomalé plynulé prolínání (každá zůstane několik vteřin)
 (() => {
   const HOLD = 6000;
   const slides = [
-    { src: 'img/kostel-levy-hradec.jpg', alt: 'Kostel sv. Klimenta, Levý Hradec – 3D model', pos: '50% 22%' },
-    { src: 'img/stavba-klecany.jpg', alt: 'Stavba rezidenčního areálu – 3D model', pos: '50% 50%' },
-    { src: 'img/domy-vltava.jpg', alt: 'Bytový komplex – 3D model', pos: '50% 50%' },
-    { src: 'img/deponie.jpg', alt: 'Deponie Horoměřice – 3D model', pos: '50% 50%' },
-    { src: 'img/suchdol-kaple.jpg', alt: 'Kaple Suchdol – 3D model', pos: '50% 50%' },
-    { src: 'img/stozar-zlatniky.jpg', alt: 'Anténní stožár mobilního operátora – 3D model', pos: '50% 40%' },
+    { src: 'img/kostel-levy-hradec.jpg', alt: t('Kostel sv. Klimenta, Levý Hradec – 3D model', 'Church of St. Clement, Levý Hradec – 3D model'), pos: '50% 22%' },
+    { src: 'img/stavba-klecany.jpg', alt: t('Stavba rezidenčního areálu – 3D model', 'Residential complex under construction – 3D model'), pos: '50% 50%' },
+    { src: 'img/domy-vltava.jpg', alt: t('Bytový komplex – 3D model', 'Apartment complex – 3D model'), pos: '50% 50%' },
+    { src: 'img/deponie.jpg', alt: t('Deponie Horoměřice – 3D model', 'Horoměřice Stockpile – 3D model'), pos: '50% 50%' },
+    { src: 'img/suchdol-kaple.jpg', alt: t('Kaple Suchdol – 3D model', 'Suchdol Chapel – 3D model'), pos: '50% 50%' },
+    { src: 'img/stozar-zlatniky.jpg', alt: t('Anténní stožár mobilního operátora – 3D model', 'Mobile operator antenna mast – 3D model'), pos: '50% 40%' },
   ];
   const box = document.getElementById('heroMedia');
   box.innerHTML = slides.map((o, i) => `<div class="slide"><img src="${o.src}" alt="${o.alt}" style="object-position:${o.pos}"${i ? ' loading="lazy"' : ''}></div>`).join('');
@@ -231,16 +274,18 @@
 </script>
 <script>
   const P = PF.projekty, K = PF.kategorie;
-  const fmt = d => d.replace(/(\d{4})-(\d{2})-(\d{2})/g, (_, y, m, dd) => `${+dd}. ${+m}. ${y}`).replace(/(\d{4})-(\d{2})/g, (_, y, m) => `${+m}/${y}`);
+  const fmt = d => LANG === 'en'
+    ? d.replace(/(\d{4})-(\d{2})-(\d{2})/g, (_, y, m, dd) => `${+dd} ${EN_MONTHS[m - 1]} ${y}`).replace(/(\d{4})-(\d{2})/g, (_, y, m) => `${EN_MONTHS[m - 1]} ${y}`)
+    : d.replace(/(\d{4})-(\d{2})-(\d{2})/g, (_, y, m, dd) => `${+dd}. ${+m}. ${y}`).replace(/(\d{4})-(\d{2})/g, (_, y, m) => `${+m}/${y}`);
   document.getElementById('stats').innerHTML =
-    [[PF.stat.projekty, 'realizací'], [PF.stat.modely, '3D modelů'], [PF.stat.mapy, 'ortofotomap'], [PF.stat.snimky, 'časových snímků']]
+    [[PF.stat.projekty, t('realizací', 'projects')], [PF.stat.modely, t('3D modelů', '3D models')], [PF.stat.mapy, t('ortofotomap', 'orthophoto maps')], [PF.stat.snimky, t('časových snímků', 'time-series frames')]]
       .map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join('');
-  const m3 = p => `<a href="${p.model}">3D model →</a>`, mm = p => p.mapa ? `<a href="${p.mapa}">Ortofotomapa →</a>` : '';
+  const m3 = p => `<a href="${p.model}">${t('3D model →', '3D model →')}</a>`, mm = p => p.mapa ? `<a href="${p.mapa}">${t('Ortofotomapa →', 'Orthophoto map →')}</a>` : '';
   const links = p => p.mapFirst ? mm(p) + m3(p) : m3(p) + mm(p);
   // hlavní tlačítko je plné, vedlejší s oranžovým orámováním; u časových řad je napřed mapa
   const buttons = p => {
-    const b3 = cls => `<a class="btn ${cls}" href="${p.model}">Otevřít 3D model</a>`;
-    const bm = cls => p.mapa ? `<a class="btn ${cls}" href="${p.mapa}">Otevřít ortofotomapu${p.snimky ? ` · ${p.snimky} zaměření` : ''}</a>` : '';
+    const b3 = cls => `<a class="btn ${cls}" href="${p.model}">${t('Otevřít 3D model', 'Open 3D model')}</a>`;
+    const bm = cls => p.mapa ? `<a class="btn ${cls}" href="${p.mapa}">${t('Otevřít ortofotomapu', 'Open orthophoto map')}${p.snimky ? ` · ${p.snimky} ${t('zaměření', 'surveys')}` : ''}</a>` : '';
     return p.mapFirst ? bm('primary') + b3('alt') : b3('primary') + bm('alt');
   };
   // Animované náhledy ve Vybraných realizacích: časová řada (prolínání) a krátká smyčka (video)
@@ -252,7 +297,7 @@
   const media = p => {
     if (!calm && SEQ[p.slug]) {
       const d = SEQ[p.slug];
-      return `<div class="seq" data-seq style="position:absolute;inset:0">${d.map((x, i) => `<img src="img/klecany/klecany-${x}.jpg" alt="${p.nazev} – zaměření ${fmt(x)}" data-d="${fmt(x)}" ${i ? 'loading="lazy"' : ''}>`).join('')}</div>
+      return `<div class="seq" data-seq style="position:absolute;inset:0">${d.map((x, i) => `<img src="img/klecany/klecany-${x}.jpg" alt="${p.nazev} – ${t('zaměření', 'survey')} ${fmt(x)}" data-d="${fmt(x)}" ${i ? 'loading="lazy"' : ''}>`).join('')}</div>
         <div class="seq-badge"><b></b><div class="seq-bar">${d.map(() => '<i></i>').join('')}</div></div>`;
     }
     if (!calm && VIDEO.has(p.slug))
@@ -266,9 +311,9 @@
         <div class="num">0${i + 1} · ${K[p.kat]}</div>
         <h3>${p.nazev}</h3><div class="sub">${p.podtitul}</div>
         <p>${p.popis}</p>
-        <div class="tags">${p.vystupy.map(v => `<span class="tag ${/Časové|Chůze/.test(v) ? 'hl' : ''}">${v}</span>`).join('')}</div>
+        <div class="tags">${p.vystupy.map(v => `<span class="tag ${v.hl ? 'hl' : ''}">${t(v.cs, v.en)}</span>`).join('')}</div>
         <div class="cta" style="margin-top:0">${buttons(p)}</div>
-        <div class="meta"><span>Zaměřeno <b>${fmt(p.datum)}</b></span></div>
+        <div class="meta"><span>${t('Zaměřeno', 'Surveyed')} <b>${fmt(p.datum)}</b></span></div>
       </div>
     </article>`).join('');
   // spuštění animací jen když jsou vidět
@@ -287,7 +332,7 @@
   document.querySelectorAll('[data-vid]').forEach(v => vio.observe(v));
   const cats = ['vse', ...new Set(P.map(p => p.kat))];
   const fl = document.getElementById('filters');
-  fl.innerHTML = cats.map(c => `<button data-c="${c}" class="${c === 'vse' ? 'on' : ''}">${c === 'vse' ? 'Vše' : K[c]}</button>`).join('');
+  fl.innerHTML = cats.map(c => `<button data-c="${c}" class="${c === 'vse' ? 'on' : ''}">${c === 'vse' ? t('Vše', 'All') : K[c]}</button>`).join('');
   const render = c => document.getElementById('grid').innerHTML = P.filter(p => c === 'vse' || p.kat === c).map(p => `
     <div class="card"><a class="img" href="${p.mapFirst && p.mapa ? p.mapa : p.model}"><img src="img/${p.img}.jpg" alt="${p.nazev}" loading="lazy"></a>
       <div class="body"><span class="cat">${K[p.kat]}</span><h3>${p.nazev}</h3><p>${p.podtitul} · ${fmt(p.datum)}</p><div class="links">${links(p)}</div></div></div>`).join('');
@@ -299,7 +344,7 @@
     timeline: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 12h18"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 7v-2M12 7V4M18 7v-2"/></svg>',
     walk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.5" r="1.8"/><path d="m9 21 2.5-6 2.5 2.5V21M8 11l3-3.5 3 1.5 2.5 3M11 7.5 9.5 14"/></svg>',
   };
-  document.getElementById('audience').innerHTML = PF.zakaznici.map(z => `<details class="svc aud"><summary><h3>${z.nazev}</h3><p>${z.text}</p><span class="more" data-open="Méně">Více</span></summary><ul>${z.vice.map(v => `<li><b>${v[0]}:</b> ${v[1]}</li>`).join('')}</ul></details>`).join('');
+  document.getElementById('audience').innerHTML = PF.zakaznici.map(z => `<details class="svc aud"><summary><h3>${z.nazev}</h3><p>${z.text}</p><span class="more">${t('Více', 'More')}</span></summary><ul>${z.vice.map(v => `<li><b>${v[0]}:</b> ${v[1]}</li>`).join('')}</ul></details>`).join('');
   // sbalené dlaždice stejně vysoké (podle nejvyšší v řádku)
   const eqAud = () => {
     const sums = [...document.querySelectorAll('.aud summary')];
@@ -309,7 +354,7 @@
     Object.values(rows).forEach(r => { const h = Math.max(...r.map(x => x.offsetHeight)); r.forEach(x => x.style.minHeight = h + 'px'); });
   };
   eqAud(); addEventListener('resize', eqAud); document.fonts && document.fonts.ready.then(eqAud);
-  document.querySelectorAll('.aud').forEach(d => d.addEventListener('toggle', () => d.querySelector('.more').firstChild.textContent = d.open ? 'Méně' : 'Více'));
+  document.querySelectorAll('.aud').forEach(d => d.addEventListener('toggle', () => d.querySelector('.more').firstChild.textContent = d.open ? t('Méně', 'Less') : t('Více', 'More')));
   document.getElementById('services').innerHTML = PF.sluzby.map(s => `<div class="svc">${ICON[s.ikona]}<h3>${s.nazev}</h3><p>${s.text}</p></div>`).join('');
   document.getElementById('stack').innerHTML = PF.technologie.map(t => `<span>${t}</span>`).join('');
   document.getElementById('mapsBtn').href = P.find(p => p.slug === 'stavba-klecany').mapa;
