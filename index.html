@@ -7,7 +7,7 @@
 <title>InterVideoPro – letecká 3D dokumentace a fotogrammetrie</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root { --bg:#111924; --bg2:#16202c; --card:#1b2634; --line:#2b3949; --text:#ecebe8; --muted:#9a9ea6; --accent:#ffaf50; --accent2:#ffd9a8; }
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -30,8 +30,8 @@
   /* hlavička */
   header { position:sticky; top:0; z-index:50; background:rgba(17,25,36,.82); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
   header .wrap { display:flex; align-items:center; gap:24px; height:64px; }
-  .logo { display:flex; align-items:center; gap:10px; font-weight:700; font-family:'Space Grotesk'; }
-  .logo img { height:26px; width:auto; }
+  .logo { display:flex; align-items:center; gap:11px; font-weight:700; font-size:20px; letter-spacing:.01em; font-family:'Sora', 'Space Grotesk', sans-serif; }
+  .logo img { height:30px; width:auto; }
   nav { margin-left:auto; display:flex; gap:22px; font-size:14px; color:var(--muted); }
   nav a:hover { color:var(--text); }
   .lang { font-size:12px; border:1px solid var(--line); border-radius:6px; padding:3px 8px; color:var(--muted); }
@@ -142,6 +142,13 @@
   .stack span { padding:8px 14px; border-radius:10px; background:var(--card); border:1px solid var(--line); font-size:14px; }
   /* kontakt */
   .contact { border:1px solid rgba(255,175,80,.35); border-radius:20px; padding:56px; background:radial-gradient(circle at 85% 20%, rgba(255,175,80,.14), transparent 55%), var(--bg2); display:flex; justify-content:space-between; align-items:center; gap:28px; flex-wrap:wrap; }
+  .contact { padding:40px 52px; }
+  .contact h2 { font-size:clamp(26px, 2.5vw, 34px); }
+  .contact > div:first-child { flex:1 1 300px; min-width:0; }
+  .cright { flex:none; display:flex; align-items:center; gap:40px; }
+  .cright .btn { white-space:nowrap; }
+  .cright .clogo { height:150px; width:auto; flex:none; }
+  @media (max-width:820px) { .cright { flex-wrap:wrap; gap:24px; } .cright .clogo { height:72px; } }
   .contact h2 { font-size:clamp(28px, 3.4vw, 44px); max-width:620px; }
   footer { border-top:1px solid var(--line); padding:28px 0 40px; color:var(--muted); font-size:13px; }
   footer .wrap { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
@@ -204,8 +211,9 @@
 <section id="kontakt" style="padding-top:20px"><div class="wrap">
   <div class="contact">
     <div><h2 data-t="c_h">Plánujete dokumentaci stavby nebo objektu?</h2>
-    <p style="color:var(--muted);margin-top:14px" data-t="c_p">Kontaktujte nás na <a href="mailto:jonas.goldamer@gmail.com" style="color:var(--accent2);border-bottom:1px solid rgba(255,175,80,.4)">jonas.goldamer@gmail.com</a> a připravíme návrh řešení pro váš projekt.</p></div>
-    <a class="btn primary" id="mailBtn" href="mailto:jonas.goldamer@gmail.com?subject=Popt%C3%A1vka%20zam%C4%9B%C5%99en%C3%AD" data-t="c_b">Poptat zaměření →</a>
+    <p style="color:var(--muted);margin-top:14px" data-t="c_p">Kontaktujte nás na <a href="mailto:jonas.goldamer@gmail.com" style="color:var(--accent2);border-bottom:1px solid rgba(255,175,80,.4)">jonas.goldamer@gmail.com</a> a připravíme návrh řešení pro váš projekt.</p>
+    </div>
+    <div class="cright"><a class="btn primary" id="mailBtn" href="mailto:jonas.goldamer@gmail.com?subject=Popt%C3%A1vka%20zam%C4%9B%C5%99en%C3%AD" data-t="c_b">Poptat zaměření →</a><img class="clogo" id="clogo" src="logo.svg" alt="InterVideoPro"></div>
   </div>
 </div></section>
 
@@ -263,7 +271,7 @@ document.querySelectorAll('#langSw a').forEach(a => {
     { src: 'img/domy-vltava.jpg', alt: t('Bytový komplex – 3D model', 'Apartment complex – 3D model'), pos: '50% 50%' },
     { src: 'img/deponie.jpg', alt: t('Deponie Horoměřice – 3D model', 'Horoměřice Stockpile – 3D model'), pos: '50% 50%' },
     { src: 'img/suchdol-kaple.jpg', alt: t('Kaple Suchdol – 3D model', 'Suchdol Chapel – 3D model'), pos: '50% 50%' },
-    { src: 'img/stozar-zlatniky.jpg', alt: t('Anténní stožár mobilního operátora – 3D model', 'Mobile operator antenna mast – 3D model'), pos: '50% 40%' },
+    { src: 'img/stozar-zlatniky.jpg', alt: t('Anténní stožár mobilního operátora – 3D model', 'Mobile operator cell tower – 3D model'), pos: '50% 40%' },
   ];
   const box = document.getElementById('heroMedia');
   box.innerHTML = slides.map((o, i) => `<div class="slide"><img src="${o.src}" alt="${o.alt}" style="object-position:${o.pos}"${i ? ' loading="lazy"' : ''}></div>`).join('');
@@ -358,6 +366,12 @@ document.querySelectorAll('#langSw a').forEach(a => {
   document.getElementById('services').innerHTML = PF.sluzby.map(s => `<div class="svc">${ICON[s.ikona]}<h3>${s.nazev}</h3><p>${s.text}</p></div>`).join('');
   document.getElementById('stack').innerHTML = PF.technologie.map(t => `<span>${t}</span>`).join('');
   document.getElementById('mapsBtn').href = P.find(p => p.slug === 'stavba-klecany').mapa;
+</script>
+<script>
+/* logo v dolním rámečku = výška textu v rámečku */
+(function(){var box=document.querySelector('.contact'),img=document.getElementById('clogo');if(!box||!img)return;var t=box.firstElementChild;
+function fit(){if(innerWidth<=820){img.style.height='';return;}var h=0;for(var i=0;i<6;i++){var n=Math.min(260,t.offsetHeight);if(Math.abs(n-h)<2)break;h=n;img.style.height=h+'px';}}
+addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);fit();})();
 </script>
 </body>
 </html>
