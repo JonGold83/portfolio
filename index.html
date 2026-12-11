@@ -6,8 +6,9 @@
 <meta name="description" content="InterVideoPro – 3D modely a ortofotomapy pro stavebnictví a správu objektů. Letecká fotogrammetrie a měření s RTK přesností.">
 <title>InterVideoPro – letecká 3D dokumentace a fotogrammetrie</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
   :root { --bg:#111924; --bg2:#16202c; --card:#1b2634; --line:#2b3949; --text:#ecebe8; --muted:#9a9ea6; --accent:#ffaf50; --accent2:#ffd9a8; }
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -151,13 +152,19 @@
   @media (max-width:820px) { .cright { flex-wrap:wrap; gap:24px; } .cright .clogo { height:72px; } }
   .contact h2 { font-size:clamp(28px, 3.4vw, 44px); max-width:620px; }
   footer { border-top:1px solid var(--line); padding:28px 0 40px; color:var(--muted); font-size:13px; }
-  footer .wrap { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  footer .wrap { display:flex; justify-content:space-between; gap:16px 40px; flex-wrap:wrap; align-items:flex-start; }
+  footer .fcol { line-height:1.7; }
+  footer .fcol b { color:var(--text); font-weight:600; }
+  footer .fr { display:flex; flex-direction:column; gap:2px; }
+  footer a:hover { color:var(--text); }
+  .cmail { color:var(--accent2); border-bottom:1px solid rgba(255,175,80,.4); }
+  .cmail.demo { border-bottom-style:dashed; }
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="dd579e3c-1abd-4ba5-bb3b-7b4e7224e8c7" data-domains="jongold83.github.io"></script>
 </head>
 <body>
 <header><div class="wrap">
-  <a class="logo" href="#"><img src="logo.svg" alt="">InterVideoPro</a>
+  <a class="logo" href="#"><img src="logo.svg" alt="" aria-hidden="true">InterVideoPro</a>
   <nav><a href="#reseni" data-t="n1">Řešení</a><a href="#projekty" data-t="n2">Reference</a><a href="#sluzby" data-t="n3">Služby</a><a href="#postup" data-t="n4">Postup</a><a href="#kontakt" data-t="n5">Kontakt</a></nav>
   <span class="lang" id="langSw"><a data-l="cs" href="?lang=cs">CZ</a> / <a data-l="en" href="?lang=en">EN</a></span>
 </div></header>
@@ -211,13 +218,16 @@
 <section id="kontakt" style="padding-top:20px"><div class="wrap">
   <div class="contact">
     <div><h2 data-t="c_h">Plánujete dokumentaci stavby nebo objektu?</h2>
-    <p style="color:var(--muted);margin-top:14px" data-t="c_p">Kontaktujte nás na <a href="mailto:jonas.goldamer@gmail.com" style="color:var(--accent2);border-bottom:1px solid rgba(255,175,80,.4)">jonas.goldamer@gmail.com</a> a připravíme návrh řešení pro váš projekt.</p>
+    <p style="color:var(--muted);margin-top:14px" data-t="c_p">Kontaktujte nás na {mail} a připravíme návrh řešení pro váš projekt.</p>
     </div>
-    <div class="cright"><a class="btn primary" id="mailBtn" href="mailto:jonas.goldamer@gmail.com?subject=Popt%C3%A1vka%20zam%C4%9B%C5%99en%C3%AD" data-t="c_b">Poptat zaměření →</a><img class="clogo" id="clogo" src="logo.svg" alt="InterVideoPro"></div>
+    <div class="cright"><a class="btn primary" id="mailBtn" href="#kontakt" data-t="c_b">Poptat zaměření →</a><img class="clogo" id="clogo" src="logo.svg" alt="InterVideoPro"></div>
   </div>
 </div></section>
 
-<footer><div class="wrap"><span data-t="f1">© InterVideoPro · Letecká 3D dokumentace</span><span data-t="f2">3D: SuperSplat · trénování: LichtFeld Studio, Spirula Studio · mapy: Leaflet, WebODM</span></div></footer>
+<footer><div class="wrap">
+  <div class="fcol" id="fid"></div>
+  <div class="fcol fr"><a id="privLink" href="privacy.html" data-t="f_priv">Zásady zpracování osobních údajů</a><span data-t="f1">© InterVideoPro · Letecká 3D dokumentace</span><span data-t="f2">3D: SuperSplat · trénování: LichtFeld Studio, Spirula Studio · mapy: Leaflet, WebODM</span></div>
+</div></footer>
 
 <script src="data.js"></script>
 <script>
@@ -238,8 +248,9 @@ const EN = {
   st3h: 'Modelling', st3p: '3D models, orthophoto maps, surface and terrain models.',
   st4h: 'Handover', st4p: 'Web-based viewer for 3D models and maps, including measurement tools, timelines, and before-and-after comparisons.',
   c_h: 'Planning to document a construction site or building?',
-  c_p: 'Contact us at <a href="mailto:jonas.goldamer@gmail.com" style="color:var(--accent2);border-bottom:1px solid rgba(255,175,80,.4)">jonas.goldamer@gmail.com</a> and we will prepare a tailored proposal for your project.',
+  c_p: 'Contact us at {mail} and we will prepare a tailored proposal for your project.',
   c_b: 'Request a survey →',
+  f_priv: 'Privacy policy',
   f1: '© InterVideoPro · Aerial 3D documentation', f2: '3D: SuperSplat · training: LichtFeld Studio, Spirula Studio · maps: Leaflet, WebODM',
 };
 const EN_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -248,8 +259,21 @@ if (LANG === 'en') {
   document.title = 'InterVideoPro – aerial 3D documentation and photogrammetry';
   document.querySelector('meta[name=description]').content = 'InterVideoPro – 3D models and orthophoto maps for construction and asset management. Aerial photogrammetry and surveying with RTK accuracy.';
   document.querySelectorAll('[data-t]').forEach(el => { if (EN[el.dataset.t] != null) el.innerHTML = EN[el.dataset.t]; });
-  document.getElementById('mailBtn').href = 'mailto:jonas.goldamer@gmail.com?subject=Survey%20enquiry';
 }
+// údaje o provozovateli a kontakt: zdroj je window.COMPANY v data.js (prázdný e-mail = zástupný text bez odkazu)
+(() => {
+  const C = window.COMPANY, esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const mail = C.email
+    ? `<a class="cmail" href="mailto:${esc(C.email)}">${esc(C.email)}</a>`
+    : `<span class="cmail demo">${esc(C.emailDemo)}</span>`;
+  const cp = document.querySelector('[data-t="c_p"]'); cp.innerHTML = cp.innerHTML.replace('{mail}', mail);
+  const btn = document.getElementById('mailBtn');
+  document.getElementById('privLink').href = 'privacy.html?lang=' + LANG;
+  if (C.email) btn.href = 'mailto:' + C.email + '?subject=' + encodeURIComponent(t('Poptávka zaměření', 'Survey enquiry'));
+  document.getElementById('fid').innerHTML = `<b>InterVideoPro</b> · ${esc(C.name)}<br>${esc(C.address)}<br>` +
+    `${t('IČO', 'Company ID')}: ${esc(C.ico)}${C.dic ? ' · ' + t('DIČ', 'VAT ID') + ': ' + esc(C.dic) : ' · ' + t('neplátce DPH', 'not a VAT payer')}` +
+    `${C.register ? '<br>' + esc(t(C.register, C.registerEn || C.register)) : ''}<br>${C.email ? mail : esc(C.emailDemo)}`;
+})();
 // přepínač jazyka: uloží volbu (společný klíč 'lang' s viewerem a mapami) a znovu načte stránku
 document.querySelectorAll('#langSw a').forEach(a => {
   a.classList.toggle('on', a.dataset.l === LANG);

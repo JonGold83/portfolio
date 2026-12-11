@@ -1,4 +1,18 @@
 // Společná data pro návrhy portfolia (výběr z index.html a maps.js; odkazy vedou do stávajícího vieweru a map)
+// ---------- ÚDAJE O PROVOZOVATELI (vyplnit před ostrým nasazením) ----------
+// Testovací verze: zástupné údaje. Po vyplnění se samy propíšou do patičky, do kontaktu a do stránky privacy.html.
+// email: prázdný = v kontaktu se ukáže zástupný text bez odkazu; po vyplnění vznikne odkaz mailto: i tlačítko Poptat zaměření.
+window.COMPANY = {
+  name: 'Název firmy s.r.o.',
+  address: 'Ulice 1, 100 00 Město',
+  ico: '00000000',
+  dic: 'CZ00000000',          // neplátce DPH: nechat prázdné
+  register: 'Zapsáno v obchodním rejstříku vedeném Městským soudem v Praze, oddíl C, vložka 000000',
+  registerEn: 'Registered in the Commercial Register kept by the Municipal Court in Prague, section C, file 000000',
+  email: '',                  // např. 'info@vase-domena.cz'
+  emailDemo: 'info@vase-domena.cz',
+  domain: '',                 // finální doména, např. 'www.vase-domena.cz'
+};
 (() => {
   const BASE = 'https://jongold83.github.io/JonGaussianSplatts/';   // splatový web (viewer, mapy, modely)
   const enc = encodeURIComponent;
