@@ -306,7 +306,9 @@ document.querySelectorAll('#langSw a').forEach(a => {
 </script>
 <script>
   const P = PF.projekty, K = PF.kategorie;
-  const fmt = d => LANG === 'en'
+  // data se nelámou: mezery v datu a rozsahu jsou pevné (nbsp), řádek se může zalomit jen před celým datem
+  const fmt = d => fmt0(d).replace(/ /g, ' ');
+  const fmt0 = d => LANG === 'en'
     ? d.replace(/(\d{4})-(\d{2})-(\d{2})/g, (_, y, m, dd) => `${+dd} ${EN_MONTHS[m - 1]} ${y}`).replace(/(\d{4})-(\d{2})/g, (_, y, m) => `${EN_MONTHS[m - 1]} ${y}`)
     : d.replace(/(\d{4})-(\d{2})-(\d{2})/g, (_, y, m, dd) => `${+dd}. ${+m}. ${y}`).replace(/(\d{4})-(\d{2})/g, (_, y, m) => `${+m}/${y}`);
   document.getElementById('stats').innerHTML =
