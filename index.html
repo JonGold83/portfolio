@@ -133,7 +133,7 @@
   .aud li::marker { color:var(--accent); }
   .aud li b { color:var(--text); font-weight:600; }
   /* postup */
-  .steps { display:grid; grid-template-columns:repeat(4, 1fr); gap:0; counter-reset:s; }
+  .steps { display:grid; grid-template-columns:repeat(5, 1fr); gap:0; counter-reset:s; }
   .step { padding:24px 22px; border-left:1px solid var(--line); }
   .step::before { counter-increment:s; content:'0' counter(s); font-family:'Space Grotesk'; color:var(--accent); font-size:14px; }
   .step h3 { font-size:18px; margin:8px 0 6px; }
@@ -203,10 +203,11 @@
 </div></section>
 
 <section id="postup"><div class="wrap">
-  <div class="sec-head"><div><div class="eyebrow" data-t="s5e">Postup</div><h2 data-t="s5h">Od zaměření po předání</h2></div>
+  <div class="sec-head"><div><div class="eyebrow" data-t="s5e">Postup</div><h2 data-t="s5h">Od plánování po předání</h2></div>
     <p data-t="s5p">Celý proces od plánování letu po publikaci probíhá u jednoho dodavatele. Výstupem je odkaz, který lze předat investorovi, projektantovi nebo úřadu.</p></div>
   <div class="steps">
-    <div class="step"><h3 data-t="st1h">Zaměření</h3><p data-t="st1p">Nadirové i šikmé snímky z dronu, RTK pro georeferencování, 360° kamera v interiérech.</p></div>
+    <div class="step"><h3 data-t="st0h">Plánování</h3><p data-t="st0p">Plán letu a vyřízení potřebných povolení.</p></div>
+    <div class="step"><h3 data-t="st1h">Zaměření</h3><p data-t="st1p">Kolmé i šikmé snímky z dronu, RTK pro georeferencování, 360° kamera v interiérech.</p></div>
     <div class="step"><h3 data-t="st2h">Zpracování</h3><p data-t="st2p">Fotogrammetrické zpracování, zarovnání snímků a kontrola přesnosti na kontrolních bodech.</p></div>
     <div class="step"><h3 data-t="st3h">Modelování</h3><p data-t="st3p">3D modely, ortofotomapy, modely povrchu a terénu.</p></div>
     <div class="step"><h3 data-t="st4h">Předání</h3><p data-t="st4p">Webový prohlížeč 3D modelu a mapy s měřením, časovou osou a porovnáním před/po.</p></div>
@@ -240,7 +241,8 @@ const EN = {
   s2e: 'Projects', s2h: 'Selected projects', s2p: 'Every deliverable is available as an interactive 3D model or map, on desktop and mobile.',
   s3e: 'All projects', s3h: 'Project overview',
   s4e: 'Services', s4h: 'Services offered',
-  s5e: 'Process', s5h: 'From survey to handover', s5p: 'The whole process, from flight planning to publication, is handled by a single supplier. The result is a link that can be passed to an investor, designer or authority.',
+  s5e: 'Process', s5h: 'From planning to handover', s5p: 'The whole process, from flight planning to publication, is handled by a single supplier. The result is a link that can be passed to an investor, designer or authority.',
+  st0h: 'Planning', st0p: 'Flight planning and obtaining the necessary permits.',
   st1h: 'Survey', st1p: 'Nadir and oblique drone imagery, RTK for georeferencing, 360° camera for interiors.',
   st2h: 'Processing', st2p: 'Photogrammetric processing, image alignment, and verification against survey control points.',
   st3h: 'Modelling', st3p: '3D models, orthophoto maps, surface and terrain models.',
