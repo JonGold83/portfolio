@@ -282,6 +282,12 @@ document.querySelectorAll('#langSw a').forEach(a => {
     e.preventDefault();
     try { localStorage.setItem('lang', a.dataset.l); } catch (x) {}
     if (window.umami) umami.track('jazyk-portfolio', { lang: a.dataset.l });
+    // pozice na stránce: sekce, která je nahoře, a odstup od jejího začátku (po přepnutí jazyka se vrátíme na stejné místo)
+    try {
+      const secs = [...document.querySelectorAll('.hero, section[id]')];
+      const cur = secs.filter(el => el.getBoundingClientRect().top <= 80).pop() || secs[0];
+      sessionStorage.setItem('ivp-scroll', JSON.stringify({ sel: cur.id ? '#' + cur.id : '.hero', off: Math.round(80 - cur.getBoundingClientRect().top), y: Math.round(scrollY) }));
+    } catch (x) {}
     location.href = location.pathname + '?lang=' + a.dataset.l + location.hash;
   });
 });
@@ -398,6 +404,26 @@ document.querySelectorAll('#langSw a').forEach(a => {
 (function(){var box=document.querySelector('.contact'),img=document.getElementById('clogo');if(!box||!img)return;var t=box.firstElementChild;
 function fit(){if(innerWidth<=820){img.style.height='';return;}var h=0;for(var i=0;i<6;i++){var n=Math.min(260,t.offsetHeight);if(Math.abs(n-h)<2)break;h=n;img.style.height=h+'px';}}
 addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);fit();})();
+</script>
+<script>
+// po přepnutí jazyka vrátí stránku přibližně na původní místo (obsah je v jiném jazyce, takže výška sekcí se mírně liší)
+(() => {
+  let saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem('ivp-scroll') || 'null'); sessionStorage.removeItem('ivp-scroll'); } catch (e) {}
+  if (!saved) return;
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  let touched = false;
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(ev => addEventListener(ev, () => { touched = true; }, { passive: true, once: true }));
+  const go = () => {
+    if (touched) return;
+    const el = document.querySelector(saved.sel);
+    const top = el ? el.getBoundingClientRect().top + scrollY - 80 + saved.off : saved.y;
+    scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+  };
+  go();
+  addEventListener('load', go);                                   // obrázky a písma mohou posunout rozložení
+  document.fonts && document.fonts.ready.then(go);
+})();
 </script>
 </body>
 </html>
