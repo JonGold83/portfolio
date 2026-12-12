@@ -13,6 +13,7 @@
   :root { --bg:#111924; --bg2:#16202c; --card:#1b2634; --line:#2b3949; --text:#ecebe8; --muted:#9a9ea6; --accent:#ffaf50; --accent2:#ffd9a8; }
   * { box-sizing:border-box; margin:0; padding:0; }
   html { scroll-behavior:smooth; }
+  section[id] { scroll-margin-top:64px; }   /* kotvy z menu nezajedou pod pevnou hlavičku */
   /* pozadí: grafitově modrá s jemnými barevnými záblesky a mapovou mřížkou */
   body { background:
       radial-gradient(1100px 700px at 90% 0%, rgba(255,175,80,.16), transparent 65%),
@@ -164,7 +165,7 @@
 <body>
 <header><div class="wrap">
   <a class="logo" href="#"><img src="logo.svg" alt="" aria-hidden="true">InterVideoPro</a>
-  <nav><a href="#reseni" data-t="n1">Řešení</a><a href="#projekty" data-t="n2">Reference</a><a href="#sluzby" data-t="n3">Služby</a><a href="#postup" data-t="n4">Postup</a><a href="#kontakt" data-t="n5">Kontakt</a></nav>
+  <nav><a href="#reseni" data-t="n1">Řešení</a><a href="#projekty" data-t="n2">Reference</a><a href="#prehled" data-t="n2b">Projekty</a><a href="#sluzby" data-t="n3">Služby</a><a href="#postup" data-t="n4">Postup</a><a href="#kontakt" data-t="n5">Kontakt</a></nav>
   <span class="lang" id="langSw"><a data-l="cs" href="?lang=cs">CZ</a> / <a data-l="en" href="?lang=en">EN</a></span>
 </div></header>
 
@@ -191,7 +192,7 @@
   <div id="featured"></div>
 </div></section>
 
-<section style="padding-top:20px"><div class="wrap">
+<section id="prehled" style="padding-top:20px"><div class="wrap">
   <div class="sec-head"><div><div class="eyebrow" data-t="s3e">Všechny realizace</div><h2 data-t="s3h">Přehled projektů</h2></div></div>
   <div class="filters" id="filters"></div>
   <div class="grid" id="grid"></div>
@@ -232,7 +233,7 @@
 <script>
 // Anglická verze: texty s data-t se nahradí; česká verze je výchozí HTML. Jazyk určuje data.js (window.LANG).
 const EN = {
-  n1: 'Solutions', n2: 'Projects', n3: 'Services', n4: 'Process', n5: 'Contact',
+  n1: 'Solutions', n2: 'Projects', n2b: 'All projects', n3: 'Services', n4: 'Process', n5: 'Contact',
   h_eyebrow: 'Aerial photogrammetry and surveying',
   h_h1: '<span>3D models and orthophoto maps</span> for construction and asset management',
   h_lead: 'RTK-accurate aerial imaging for industry, real estate development, construction, and heritage conservation.',
@@ -312,7 +313,7 @@ document.querySelectorAll('#langSw a').forEach(a => {
     ? d.replace(/(\d{4})-(\d{2})-(\d{2})/g, (_, y, m, dd) => `${+dd} ${EN_MONTHS[m - 1]} ${y}`).replace(/(\d{4})-(\d{2})/g, (_, y, m) => `${EN_MONTHS[m - 1]} ${y}`)
     : d.replace(/(\d{4})-(\d{2})-(\d{2})/g, (_, y, m, dd) => `${+dd}. ${+m}. ${y}`).replace(/(\d{4})-(\d{2})/g, (_, y, m) => `${+m}/${y}`);
   document.getElementById('stats').innerHTML =
-    [[PF.stat.projekty, t('realizací', 'projects')], [PF.stat.modely, t('3D modelů', '3D models')], [PF.stat.mapy, t('ortofotomap', 'orthophoto maps')], [PF.stat.snimky, t('časových snímků', 'time-series frames')]]
+    [[PF.stat.projekty, t('realizací', 'projects')], [PF.stat.modely, t('3D modelů', '3D models')], [PF.stat.mapy, t('ortofotomap', 'orthophoto maps')], [PF.stat.snimky, t('verzí map', 'map versions')]]
       .map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join('');
   const m3 = p => `<a href="${p.model}">${t('3D model →', '3D model →')}</a>`, mm = p => p.mapa ? `<a href="${p.mapa}">${t('Ortofotomapa →', 'Orthophoto map →')}</a>` : '';
   const links = p => p.mapFirst ? mm(p) + m3(p) : m3(p) + mm(p);
