@@ -89,15 +89,13 @@
   .ann.out { opacity:0; }
   .feat:hover .media .ann { transform:scale(1.03); }
   .ann .dr { fill:none; stroke-width:5; stroke-linejoin:round; stroke-linecap:butt; stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset 2.3s ease-in-out; }
-  .ann .dr.w { transition-duration:3s; }
-  .ann .dr.w { stroke:#ffaf50; } .ann .dr.r { stroke:#4da3ff; } .ann .dr.p { stroke:#7bd88f; }
+  .ann .dr.long { transition-duration:3s; }
   .ann .fl { stroke:none; opacity:0; transition:opacity 1s ease; }
-  .ann .fl.r { fill:rgba(77,163,255,.12); } .ann .fl.p { fill:rgba(123,216,143,.24); }
   .ann .lb { opacity:0; transition:opacity .6s ease; }
   .ann .lb rect { fill:rgba(14,15,17,.9); }
   .ann .lb text { fill:#fff; font:700 21px 'Inter','Space Grotesk',sans-serif; text-anchor:middle; dominant-baseline:central; }
-  .ann.s1 .dr.w, .ann.s3 .dr.r, .ann.s5 .dr.p { stroke-dashoffset:0; }
-  .ann.s2 .lb.w, .ann.s4 .lb.r, .ann.s4 .fl.r, .ann.s6 .lb.p, .ann.s6 .fl.p { opacity:1; }
+  .ann.s1 .dr.k1, .ann.s3 .dr.k2, .ann.s5 .dr.k3 { stroke-dashoffset:0; }
+  .ann.s2 .lb.k1, .ann.s2 .fl.k1, .ann.s4 .lb.k2, .ann.s4 .fl.k2, .ann.s6 .lb.k3, .ann.s6 .fl.k3 { opacity:1; }
   .seq-badge { position:absolute; left:14px; bottom:14px; right:14px; display:flex; align-items:center; gap:12px; pointer-events:none; }
   .seq-badge b { font:600 13px 'Space Grotesk',sans-serif; color:#fff; background:rgba(17,25,36,.72); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,.14); padding:5px 11px; border-radius:20px; min-width:98px; text-align:center; }
   .seq-bar { flex:1; display:flex; gap:4px; }
@@ -244,6 +242,7 @@
 </div></footer>
 
 <script src="data.js"></script>
+<script src="kann.js"></script>
 <script>
 // Anglická verze: texty s data-t se nahradí; česká verze je výchozí HTML. Jazyk určuje data.js (window.LANG).
 const EN = {
@@ -349,22 +348,11 @@ document.querySelectorAll('#langSw a').forEach(a => {
   };
   const VIDEO = new Set(['domy-vltava', 'suchdol', 'stozar-zlatniky', 'kostel-levy-hradec', 'garaz', 'liblice']);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // anotace nad posledním snímkem Klecan (souřadnice v pixelech výřezu 1100×688; 1 px = 6,75 cm). Tvary a hodnoty odpovídají měření v mapě: plot (délka), střecha (plocha), hromada (objem)
-  const ANN = {
-    wall: [[507.5, 39.0], [265.0, 211.5], [426.6, 434.7], [476.3, 427.4], [814.9, 173.7]], roof: [[902.4, 358.2], [815.7, 373.3], [819.9, 409.5], [696.1, 431.4], [732.3, 648.6], [948.7, 611.6]], pile: [[547.0, 435.6], [608.5, 461.7], [666.6, 444.9], [690.2, 541.7], [521.8, 631.8], [457.8, 504.6]],
-    lab: { wall: [406.4, 405.2], roof: [822.4, 513.1], pile: [574.0, 523.1] },
-    val: { wall: [69.9, 'm'], roof: [234.1, 'm²'], pile: [89.6, 'm³'] }
-  };
-  const annSvg = () => {
-    const num = v => v.toFixed(1).replace('.', LANG === 'en' ? '.' : ',');
-    const pl = pts => 'M' + pts.map(p => p.join(',')).join(' L');
-    const chip = (cls, [x, y], v, pre = '') => { const txt = `${pre}${num(v[0])} ${v[1]}`, w = txt.length * 11.5 + 26; return `<g class="lb ${cls}"><rect x="${(x - w / 2).toFixed(1)}" y="${(y - 17).toFixed(1)}" width="${w.toFixed(1)}" height="34" rx="9"/><text x="${x}" y="${y + 1}">${txt}</text></g>`; };
-    return `<svg class="ann" viewBox="0 0 1100 688" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <path class="fl r" d="${pl(ANN.roof)} Z"/><path class="fl p" d="${pl(ANN.pile)} Z"/>
-      <path class="dr w" pathLength="1" d="${pl(ANN.wall)}"/><path class="dr r" pathLength="1" d="${pl(ANN.roof)} Z"/><path class="dr p" pathLength="1" d="${pl(ANN.pile)} Z"/>
-      ${chip('w', ANN.lab.wall, ANN.val.wall)}${chip('r', ANN.lab.roof, ANN.val.roof)}${chip('p', ANN.lab.pile, ANN.val.pile, '▲ ')}
-    </svg>`;
-  };
+  const VQ = new URLSearchParams(location.search).get('v');
+  const annSvg = () => KANN.svg(VQ || 'a', LANG);
+  // varianty videí (?v=0 originál, a / b = s měřením); bez parametru platí p.img
+  const VARF = { suchdol: { 0: 'suchdol-kaple-orig', a: 'suchdol-kaple-b', b: 'suchdol-kaple-vb' } };
+  const vfile = p => !VQ ? p.img : ((VARF[p.slug] || { 0: p.img, a: p.img + '-va', b: p.img + '-vb' })[VQ] || p.img);
   const media = p => {
     if (!calm && SEQ[p.slug]) {
       const d = SEQ[p.slug];
@@ -373,7 +361,7 @@ document.querySelectorAll('#langSw a').forEach(a => {
         <div class="seq-badge"><b></b><div class="seq-bar">${d.map(() => '<i></i>').join('')}</div></div>`;
     }
     if (!calm && VIDEO.has(p.slug))
-      return `<video src="img/${p.img}.mp4${p.slug === 'suchdol' ? '?v=4' : ''}" poster="img/${p.img}-poster.jpg" muted loop playsinline preload="none" data-vid aria-label="${p.nazev}"></video>`;
+      return `<video src="img/${vfile(p)}.mp4${p.slug === 'suchdol' ? '?v=4' : ''}" poster="img/${vfile(p)}-poster.jpg" muted loop playsinline preload="none" data-vid aria-label="${p.nazev}"></video>`;
     return `<img src="img/${p.img}.jpg" alt="${p.nazev}" loading="lazy">`;
   };
   document.getElementById('featured').innerHTML = ['stavba-klecany', 'domy-vltava', 'suchdol', 'stozar-zlatniky', 'kostel-levy-hradec', 'garaz', 'liblice'].map(s => P.find(p => p.slug === s)).map((p, i) => `

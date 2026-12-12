@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Varianty animací – výběr</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#0e0f11; color:#e8e8ea; font:15px/1.45 'Inter',system-ui,sans-serif; }
+  header { padding:28px 32px 8px; max-width:1500px; margin:auto; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  header p { margin:0; color:#a7a9ae; max-width:900px; }
+  main { max-width:1500px; margin:auto; padding:8px 32px 60px; }
+  .row { margin:34px 0 0; }
+  .row h2 { font-size:19px; margin:0 0 2px; }
+  .row .meta { color:#a7a9ae; font-size:13.5px; margin:0 0 10px; }
+  .cols { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  figure { margin:0; }
+  .box { position:relative; aspect-ratio:1100/688; background:#000; border-radius:10px; overflow:hidden; }
+  .box video, .box img { width:100%; height:100%; object-fit:cover; display:block; }
+  figcaption { margin-top:6px; font-size:13.5px; color:#cfd0d4; }
+  figcaption b { display:inline-block; min-width:22px; padding:1px 8px; margin-right:6px; border-radius:6px; background:#2a2c31; color:#fff; }
+  .ann { position:absolute; inset:0; width:100%; height:100%; }
+  .ann .dr { fill:none; stroke-width:5; stroke-linejoin:round; stroke-linecap:butt; stroke-dasharray:1; stroke-dashoffset:0; }
+  .ann .fl { stroke:none; opacity:1; }
+  .ann .lb { opacity:1; }
+  .ann .lb rect { fill:rgba(14,15,17,.9); }
+  .ann .lb text { fill:#fff; font:700 21px 'Inter','Space Grotesk',sans-serif; text-anchor:middle; dominant-baseline:central; }
+  .hint { color:#8a8c92; font-size:13px; margin-top:26px; }
+  code { background:#1b1d21; padding:1px 6px; border-radius:5px; }
+  @media (max-width:900px){ .cols{ grid-template-columns:1fr; } }
+</style>
+<script src="kann.js"></script>
+</head>
+<body>
+<header>
+  <h1>Varianty animací u 7 referencí</h1>
+  <p>U každé reference je původní verze (<b>O</b>) a dvě varianty s měřením (<b>A</b>, <b>B</b>). Videa se přehrávají ve smyčce; hodnoty vycházejí z měřicího nástroje ve vieweru. Výběr: na hlavní stránce <code>index.html?v=0</code> (originály), <code>?v=a</code> nebo <code>?v=b</code>.</p>
+</header>
+<main id="rows"></main>
+<script>
+const ROWS = [
+  { n: 'Stavba rezidenčního areálu (Klecany)', m: 'A: délka plotu, plocha střechy, objem hromady · B: dvě délky a plocha střední budovy (poslední snímek časosběru)', k: 'klecany' },
+  { n: 'Bytový komplex (Domy nad Vltavou)', m: 'A: plocha střechy 191 m² · B: dvě délky (14,9 m a 10,3 m)', f: 'domy-vltava' },
+  { n: 'Kaple Suchdol', m: 'A: obrys střechy s lomem u zvonice (plocha) · B: dvě délky (9,9 m a 5,4 m)', f: ['suchdol-kaple-orig', 'suchdol-kaple-b', 'suchdol-kaple-vb'] },
+  { n: 'Anténní stožár (Zlatníky)', m: 'A: 2,3 m a 0,8 m · B: 2,3 m a 2,5 m', f: 'stozar-zlatniky' },
+  { n: 'Kostel sv. Klimenta (Levý Hradec)', m: 'A: plocha střechy lodi 66 m² · B: okapová hrana 8,9 m a výška zdi 4,9 m', f: 'kostel-levy-hradec' },
+  { n: 'Podzemní garáž', m: 'A: výška sloupu 1,8 m · B: šířka stání 7,7 m a pěší koridor 1,1 m', f: 'garaz' },
+  { n: 'Vysílač Liblice', m: 'A: výška stožáru 340 m · B: výška 340 m a vzdálenost stožárů 115 m', f: 'liblice' },
+];
+const cap = ['O – původní', 'A', 'B'];
+document.getElementById('rows').innerHTML = ROWS.map((r, ri) => {
+  let cells;
+  if (r.k) cells = [undefined, 'a', 'b'].map(v => `<div class="box"><img src="img/klecany/klecany-2026-10-17.jpg?v=3" alt="">${v ? KANN.svg(v, 'cs') : ''}</div>`);
+  else { const f = Array.isArray(r.f) ? r.f : [r.f, r.f + '-va', r.f + '-vb'];
+    cells = f.map(x => `<div class="box"><video src="img/${x}.mp4?v=5" poster="img/${x}-poster.jpg" muted loop playsinline preload="none" data-vid></video></div>`); }
+  return `<section class="row"><h2>${ri + 1}. ${r.n}</h2><p class="meta">${r.m}</p><div class="cols">${cells.map((c, i) => `<figure>${c}<figcaption><b>${['O', 'A', 'B'][i]}</b>${['původní', 'varianta A', 'varianta B'][i]}</figcaption></figure>`).join('')}</div></section>`;
+}).join('');
+// přehrávání jen viditelných videí
+const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { v.play().catch(() => {}); } else v.pause(); }), { threshold: .35 });
+document.querySelectorAll('video[data-vid]').forEach(v => io.observe(v));
+</script>
+</body>
+</html>
