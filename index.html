@@ -348,9 +348,9 @@ document.querySelectorAll('#langSw a').forEach(a => {
   };
   const VIDEO = new Set(['domy-vltava', 'suchdol', 'stozar-zlatniky', 'kostel-levy-hradec', 'garaz', 'liblice']);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const VQ = new URLSearchParams(location.search).get('v') || '0';   // výchozí = originály; ?v=a / ?v=b = varianty s měřením (viz varianty.html)
+  const VQ = new URLSearchParams(location.search).get('v') || 'b';   // výchozí = varianta B (vybráno 12. 12. 2026); ?v=0 originál, ?v=a varianta A (viz varianty.html)
   const annSvg = () => KANN.svg(VQ, LANG);
-  // varianty videí (?v=0 originál, a / b = s měřením); bez parametru platí originál
+  // varianty videí (?v=0 originál, a / b = s měřením); bez parametru platí B
   const VARF = { suchdol: { 0: 'suchdol-kaple-orig', a: 'suchdol-kaple-b', b: 'suchdol-kaple-vb' } };
   const vfile = p => !VQ ? p.img : ((VARF[p.slug] || { 0: p.img, a: p.img + '-va', b: p.img + '-vb' })[VQ] || p.img);
   const media = p => {
