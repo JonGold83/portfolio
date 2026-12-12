@@ -84,6 +84,20 @@
   .media video { transition:transform .6s; }
   .seq img { position:absolute; inset:0; opacity:0; transition:opacity .95s ease; }
   .seq img.on { opacity:1; }
+  /* anotace v mapě (vzdálenost + plocha), které se objeví po posledním snímku časové řady */
+  .ann { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:1; transition:opacity .7s ease, transform .6s; }
+  .ann.out { opacity:0; }
+  .feat:hover .media .ann { transform:scale(1.03); }
+  .ann .ln, .ann .pl { fill:none; stroke:#ffaf50; stroke-width:4; stroke-linejoin:round; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset 1.3s ease-in-out; }
+  .ann .halo { fill:none; stroke:rgba(10,12,16,.55); stroke-width:8; stroke-linejoin:round; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset 1.3s ease-in-out; }
+  .ann .pf { fill:rgba(255,175,80,.24); opacity:0; transition:opacity .9s ease; }
+  .ann .dot { fill:#0e0f11; stroke:#ffaf50; stroke-width:3.5; opacity:0; transition:opacity .35s ease; }
+  .ann .lb { opacity:0; transition:opacity .6s ease; }
+  .ann .lb rect { fill:rgba(14,15,17,.88); stroke:rgba(255,255,255,.2); stroke-width:1; }
+  .ann .lb text { fill:#fff; font:600 22px 'Space Grotesk','Inter',sans-serif; text-anchor:middle; dominant-baseline:central; }
+  .ann.s1 .ln.a, .ann.s1 .halo.a, .ann.s3 .pl, .ann.s3 .halo.b { stroke-dashoffset:0; }
+  .ann.s1 .dot.a1, .ann.s2 .dot.a2, .ann.s3 .dot.b { opacity:1; }
+  .ann.s2 .lb.a, .ann.s4 .lb.b, .ann.s4 .pf { opacity:1; }
   .seq-badge { position:absolute; left:14px; bottom:14px; right:14px; display:flex; align-items:center; gap:12px; pointer-events:none; }
   .seq-badge b { font:600 13px 'Space Grotesk',sans-serif; color:#fff; background:rgba(17,25,36,.72); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,.14); padding:5px 11px; border-radius:20px; min-width:98px; text-align:center; }
   .seq-bar { flex:1; display:flex; gap:4px; }
@@ -335,14 +349,34 @@ document.querySelectorAll('#langSw a').forEach(a => {
   };
   const VIDEO = new Set(['domy-vltava', 'suchdol', 'stozar-zlatniky', 'kostel-levy-hradec', 'garaz', 'liblice']);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // anotace nad posledním snímkem Klecan (souřadnice v pixelech výřezu 1100×688; 1 px = 6,19 cm, tj. z21 dlaždice zvětšená 1,295×)
+  const ANN = { line: [[562, 342], [752, 207]], poly: [[812, 383], [1023, 234], [1050, 370], [948, 388], [946, 430], [814, 446]], m: 0.0618839 };
+  const annSvg = () => {
+    const num = (v, d) => v.toFixed(d).replace('.', LANG === 'en' ? '.' : ',');
+    const [a, b] = ANN.line, len = Math.hypot(b[0] - a[0], b[1] - a[1]) * ANN.m;
+    let ar = 0; ANN.poly.forEach((p, i) => { const q = ANN.poly[(i + 1) % ANN.poly.length]; ar += p[0] * q[1] - q[0] * p[1]; });
+    ar = Math.abs(ar) / 2 * ANN.m * ANN.m;
+    const cx = ANN.poly.reduce((s, p) => s + p[0], 0) / ANN.poly.length, cy = ANN.poly.reduce((s, p) => s + p[1], 0) / ANN.poly.length;
+    const chip = (cls, x, y, txt) => { const w = txt.length * 12.5 + 24; return `<g class="lb ${cls}"><rect x="${(x - w / 2).toFixed(1)}" y="${y - 19}" width="${w.toFixed(1)}" height="38" rx="9"/><text x="${x}" y="${y + 1}">${txt}</text></g>`; };
+    const pts = ANN.poly.map(p => p.join(',')).join(' L'), d = 'M' + pts + ' Z';
+    return `<svg class="ann" viewBox="0 0 1100 688" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path class="halo a" pathLength="1" d="M${a.join(',')} L${b.join(',')}"/><path class="ln a" pathLength="1" d="M${a.join(',')} L${b.join(',')}"/>
+      <circle class="dot a1" cx="${a[0]}" cy="${a[1]}" r="8"/><circle class="dot a2" cx="${b[0]}" cy="${b[1]}" r="8"/>
+      ${chip('a', Math.round((a[0] + b[0]) / 2 + 34), Math.round((a[1] + b[1]) / 2 + 30), num(len, 1) + ' m')}
+      <path class="pf" d="${d}"/><path class="halo b" pathLength="1" d="${d}"/><path class="pl" pathLength="1" d="${d}"/>
+      ${ANN.poly.map(p => `<circle class="dot b" cx="${p[0]}" cy="${p[1]}" r="7"/>`).join('')}
+      ${chip('b', Math.round(cx), Math.round(cy), num(ar, 0) + ' m²')}
+    </svg>`;
+  };
   const media = p => {
     if (!calm && SEQ[p.slug]) {
       const d = SEQ[p.slug];
       return `<div class="seq" data-seq style="position:absolute;inset:0">${d.map((x, i) => `<img src="img/klecany/klecany-${x}.jpg" alt="${p.nazev} – ${t('zaměření', 'survey')} ${fmt(x)}" data-d="${fmt(x)}" ${i ? 'loading="lazy"' : ''}>`).join('')}</div>
+        ${annSvg()}
         <div class="seq-badge"><b></b><div class="seq-bar">${d.map(() => '<i></i>').join('')}</div></div>`;
     }
     if (!calm && VIDEO.has(p.slug))
-      return `<video src="img/${p.img}.mp4" poster="img/${p.img}-poster.jpg" muted loop playsinline preload="none" data-vid aria-label="${p.nazev}"></video>`;
+      return `<video src="img/${p.img}.mp4${p.slug === 'suchdol' ? '?v=2' : ''}" poster="img/${p.img}-poster.jpg" muted loop playsinline preload="none" data-vid aria-label="${p.nazev}"></video>`;
     return `<img src="img/${p.img}.jpg" alt="${p.nazev}" loading="lazy">`;
   };
   document.getElementById('featured').innerHTML = ['stavba-klecany', 'domy-vltava', 'suchdol', 'stozar-zlatniky', 'kostel-levy-hradec', 'garaz', 'liblice'].map(s => P.find(p => p.slug === s)).map((p, i) => `
@@ -361,11 +395,23 @@ document.querySelectorAll('#langSw a').forEach(a => {
   document.querySelectorAll('[data-seq]').forEach(box => {
     const im = [...box.children], badge = box.parentElement.querySelector('.seq-badge b'), ticks = [...box.parentElement.querySelectorAll('.seq-bar i')];
     let i = 0, timer = null;
+    const ann = box.parentElement.querySelector('.ann');
     const show = k => { im[i].classList.remove('on'); ticks[i].classList.remove('on'); i = k; im[i].classList.add('on'); ticks[i].classList.add('on'); badge.textContent = im[i].dataset.d; };
-    const tick = () => { show((i + 1) % im.length); timer = setTimeout(tick, i === im.length - 1 ? 2800 : 1050); };
+    // po posledním snímku se v mapě postupně objeví měření: vzdálenost, pak plocha; po chvíli se skryjí a řada jede znovu
+    const STEPS = [[900, 's1'], [1500, 's2'], [900, 's3'], [1700, 's4']];
+    const annot = n => {
+      if (n === STEPS.length) { timer = setTimeout(() => { ann.classList.add('out'); timer = setTimeout(() => { ann.setAttribute('class', 'ann out'); tick(); }, 900); }, 4200); return; }
+      timer = setTimeout(() => { ann.classList.remove('out'); ann.classList.add(STEPS[n][1]); annot(n + 1); }, STEPS[n][0]);
+    };
+    const tick = () => {
+      show((i + 1) % im.length);
+      if (i === im.length - 1 && ann) { annot(0); return; }
+      timer = setTimeout(tick, 1050);
+    };
     show(0);
     new IntersectionObserver(([e]) => {
       clearTimeout(timer);
+      if (ann) ann.setAttribute('class', 'ann out');
       if (e.isIntersecting) timer = setTimeout(tick, 1050);
     }, { threshold: .25 }).observe(box);
   });
