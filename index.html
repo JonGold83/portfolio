@@ -88,7 +88,8 @@
   .ann { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:1; transition:opacity .7s ease, transform .6s; }
   .ann.out { opacity:0; }
   .feat:hover .media .ann { transform:scale(1.03); }
-  .ann .dr { fill:none; stroke-width:5; stroke-linejoin:round; stroke-linecap:butt; stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset 1.5s ease-in-out; }
+  .ann .dr { fill:none; stroke-width:5; stroke-linejoin:round; stroke-linecap:butt; stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset 2.3s ease-in-out; }
+  .ann .dr.w { transition-duration:3s; }
   .ann .dr.w { stroke:#ffaf50; } .ann .dr.r { stroke:#4da3ff; } .ann .dr.p { stroke:#7bd88f; }
   .ann .fl { stroke:none; opacity:0; transition:opacity 1s ease; }
   .ann .fl.r { fill:rgba(77,163,255,.12); } .ann .fl.p { fill:rgba(123,216,143,.24); }
@@ -350,7 +351,7 @@ document.querySelectorAll('#langSw a').forEach(a => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // anotace nad posledním snímkem Klecan (souřadnice v pixelech výřezu 1100×688; 1 px = 6,75 cm). Tvary a hodnoty odpovídají měření v mapě: plot (délka), střecha (plocha), hromada (objem)
   const ANN = {
-    wall: [[507.5, 39.0], [265.0, 211.5], [426.6, 434.7], [814.9, 173.7]], roof: [[902.4, 358.2], [815.7, 373.3], [819.9, 409.5], [696.1, 431.4], [732.3, 648.6], [948.7, 611.6]], pile: [[547.0, 435.6], [608.5, 461.7], [666.6, 444.9], [690.2, 541.7], [521.8, 631.8], [457.8, 504.6]],
+    wall: [[507.5, 39.0], [265.0, 211.5], [426.6, 434.7], [476.3, 427.4], [814.9, 173.7]], roof: [[902.4, 358.2], [815.7, 373.3], [819.9, 409.5], [696.1, 431.4], [732.3, 648.6], [948.7, 611.6]], pile: [[547.0, 435.6], [608.5, 461.7], [666.6, 444.9], [690.2, 541.7], [521.8, 631.8], [457.8, 504.6]],
     lab: { wall: [406.4, 405.2], roof: [822.4, 513.1], pile: [574.0, 523.1] },
     val: { wall: [69.9, 'm'], roof: [234.1, 'm²'], pile: [89.6, 'm³'] }
   };
@@ -367,12 +368,12 @@ document.querySelectorAll('#langSw a').forEach(a => {
   const media = p => {
     if (!calm && SEQ[p.slug]) {
       const d = SEQ[p.slug];
-      return `<div class="seq" data-seq style="position:absolute;inset:0">${d.map((x, i) => `<img src="img/klecany/klecany-${x}.jpg?v=2" alt="${p.nazev} – ${t('zaměření', 'survey')} ${fmt(x)}" data-d="${fmt(x)}" ${i ? 'loading="lazy"' : ''}>`).join('')}</div>
+      return `<div class="seq" data-seq style="position:absolute;inset:0">${d.map((x, i) => `<img src="img/klecany/klecany-${x}.jpg?v=3" alt="${p.nazev} – ${t('zaměření', 'survey')} ${fmt(x)}" data-d="${fmt(x)}" ${i ? 'loading="lazy"' : ''}>`).join('')}</div>
         ${annSvg()}
         <div class="seq-badge"><b></b><div class="seq-bar">${d.map(() => '<i></i>').join('')}</div></div>`;
     }
     if (!calm && VIDEO.has(p.slug))
-      return `<video src="img/${p.img}.mp4${p.slug === 'suchdol' ? '?v=3' : ''}" poster="img/${p.img}-poster.jpg" muted loop playsinline preload="none" data-vid aria-label="${p.nazev}"></video>`;
+      return `<video src="img/${p.img}.mp4${p.slug === 'suchdol' ? '?v=4' : ''}" poster="img/${p.img}-poster.jpg" muted loop playsinline preload="none" data-vid aria-label="${p.nazev}"></video>`;
     return `<img src="img/${p.img}.jpg" alt="${p.nazev}" loading="lazy">`;
   };
   document.getElementById('featured').innerHTML = ['stavba-klecany', 'domy-vltava', 'suchdol', 'stozar-zlatniky', 'kostel-levy-hradec', 'garaz', 'liblice'].map(s => P.find(p => p.slug === s)).map((p, i) => `
@@ -394,7 +395,7 @@ document.querySelectorAll('#langSw a').forEach(a => {
     const ann = box.parentElement.querySelector('.ann');
     const show = k => { im[i].classList.remove('on'); ticks[i].classList.remove('on'); i = k; im[i].classList.add('on'); ticks[i].classList.add('on'); badge.textContent = im[i].dataset.d; };
     // po posledním snímku se v mapě postupně objeví měření: vzdálenost (plot), plocha (střecha), objem (hromada); po chvíli se skryjí a řada jede znovu
-    const STEPS = [[900, 's1'], [1700, 's2'], [600, 's3'], [1700, 's4'], [600, 's5'], [1700, 's6']];
+    const STEPS = [[900, 's1'], [3300, 's2'], [600, 's3'], [2600, 's4'], [600, 's5'], [2600, 's6']];
     const annot = n => {
       if (n === STEPS.length) { timer = setTimeout(() => { ann.classList.add('out'); timer = setTimeout(() => { ann.setAttribute('class', 'ann out'); tick(); }, 900); }, 4200); return; }
       timer = setTimeout(() => { ann.classList.remove('out'); ann.classList.add(STEPS[n][1]); annot(n + 1); }, STEPS[n][0]);
